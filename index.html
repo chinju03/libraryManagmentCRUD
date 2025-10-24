@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Library Management</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-slate-700 flex justify-center min-h-screen">
+    <div class="bg-white shadow-2xl p-8 rounded-lg m-5 ">
+        <h1 class="text-3xl font-bold mb-6 text-center">Library Managment</h1>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-2 mb-4">
+            <input type="text" id="name" class="border border-slate-500 rounded-lg px-3 py-2" placeholder="Name">
+            <input type="email" id="email" class="border border-slate-500 rounded-lg px-3 py-2" placeholder="Email">
+            <input type="text" id="mbid" class="border border-slate-500 rounded-lg px-3 py-2" placeholder="Membership ID">
+        </div>
+        <div class="text-right">
+            <button id="addBtn" class="btn bg-slate-600 text-white px-3 rounded-lg py-2 hover:bg-slate-700  " onclick="addUser()"> Add User</button>
+        </div>
+
+        <div class="overflow-x-auto m-2">
+            <table class="table-auto w-full">
+                <thead>
+                    <tr class="bg-slate-300">
+                        <th class="p-2">#</th>
+                        <th class="p-2">Name</th>
+                        <th class="p-2">Email</th>
+                        <th class="p-2">Membership Id</th>
+                        <th class="p-2 text-center">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="result">
+
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</body>
+
+<script>
+    
+    let users = []
+    let editIndex = null
+
+    const nameIn = document.getElementById("name")
+    const emailIn = document.getElementById("email")
+    const memberIdIn = document.getElementById("mbid")
+    const addBtn = document.getElementById("addBtn")
+    const userTable = document.getElementById("result")
+
+    function showUsers(){
+        userTable.innerHTML = ""
+
+        users.forEach((user, index)=>{
+            userTable.innerHTML += `
+            <tr>
+                <td class = "p-2 text-center">${index+1}</td>
+                <td class = "p-2">${user.name}</td>
+                <td class = "p-2">${user.email}</td>
+                <td class = "p-2">${user.memberId}</td>
+                <td>
+                    <button onclick = "editUser(${index})" class="btn bg-slate-600 text-white px-3 rounded-lg py-2 hover:bg-slate-700 mx-2 my-2   "> Edit </button>
+                    <button onclick = "removeUser(${index})" class="btn bg-slate-600 text-white px-3 rounded-lg py-2 hover:bg-slate-700  ">Delete </button>
+                </td>
+            </tr>
+            `
+        })
+    }
+
+    function addUser() {
+        const name = nameIn.value.trim()
+        const email = emailIn.value.trim()
+        const memberId = memberIdIn.value.trim()
+        const addButton = addBtn
+
+        if(!name || !email || !memberId){
+            alert("Please Fill all details")
+            return
+        }
+
+        if(editIndex != null){
+            users[editIndex] = {name:name , email:email, memberId:memberId}
+            editIndex = null
+            addBtn.textContent = "Add User"
+        }
+        else{
+            users.push({name:name, email:email, memberId:memberId})
+        }
+
+        nameIn.value = ""
+        emailIn.value = ""
+        memberIdIn.value = ""
+
+        showUsers()
+    }
+
+    function editUser(index){
+        const user = users[index]
+        nameIn.value = user.name
+        emailIn.value = user.email
+        memberIdIn.value = user.memberId
+
+        editIndex = index
+        addBtn.textContent = "Update User"
+    }
+
+    function removeUser(index){
+        if(confirm("Do you want to delete this user?")){
+            users.splice(index,1)
+            showUsers()
+        }
+    }
+    showUsers()
+
+</script>
+
+</html>
